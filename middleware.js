@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 
+const API = process.env.JWT_SECRET;
+
 export function middleware(request){
   const token = request.cookies.get("token")?.value;
   const { pathname } = request.nextUrl;
 
-  const protectedRoutes = ["/home"];
-  const authRoutes = ["/login"];
+  const protectedRoutes = ["/home", "/change-password", "/manage-profile", "/on-boarding"];
+  const authRoutes = ["/login", "/forgot-password"];
 
   if(!token && protectedRoutes.includes(pathname)){
     return NextResponse.redirect(new URL("/login", request.url));
@@ -19,5 +21,5 @@ export function middleware(request){
 }
 
 export const config = {
-  matcher: [ "/home", "/login" ]
+  matcher: [ "/home", "/login", "/change-password", "/forgot-password", "/manage-profile", "/on-boarding" ]
 }
